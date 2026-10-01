@@ -74,6 +74,25 @@
 
       <p v-if="error" class="error-msg">{{ error }}</p>
     </form>
+
+    <div class="contacto-block">
+      <p class="contacto-titulo">Consultas a:</p>
+
+      <a href="mailto:pedro.castillo.s@uni.pe" class="contacto-item">
+        <svg class="contacto-icono" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 6.5C3 5.67157 3.67157 5 4.5 5H19.5C20.3284 5 21 5.67157 21 6.5V17.5C21 18.3284 20.3284 19 19.5 19H4.5C3.67157 19 3 18.3284 3 17.5V6.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M4 6.5L12 13L20 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>pedro.castillo.s@uni.pe</span>
+      </a>
+
+      <a href="https://github.com/SantiagoC21" target="_blank" rel="noopener noreferrer" class="contacto-item">
+        <svg class="contacto-icono" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.071 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.833.091-.647.35-1.088.636-1.338-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.31.678.921.678 1.856 0 1.339-.012 2.419-.012 2.749 0 .268.18.58.688.482A10.02 10.02 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>github.com/SantiagoC21</span>
+      </a>
+    </div>
   </div>
 </template>
 
@@ -270,5 +289,37 @@ function cancelarRetake() {
 .error-msg {
   color: var(--danger);
   font-size: 13px;
+}
+.contacto-block {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contacto-titulo {
+  font-size: 12px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.contacto-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+  text-decoration: none;
+  width: fit-content;
+  transition: color var(--transition);
+}
+.contacto-item:hover {
+  color: var(--text-h);
+}
+.contacto-icono {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 </style>
