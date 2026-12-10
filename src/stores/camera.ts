@@ -1,8 +1,30 @@
 // src/stores/camera.ts
 import { defineStore } from 'pinia'
 
+export type EstadoFoto = 'pendiente' | 'enviada' | 'sin_rostro' | 'error'
+
+export interface FotoCapturada {
+  blob: Blob
+  clientId: string
+  estado: EstadoFoto
+}
+
+const MAX_FOTOS = 10
+
+function nuevoClientId(): string {
+  if (typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  // Respaldo para navegadores sin randomUUID: UUID v4 con getRandomValues
+  const b = crypto.getRandomValues(new Uint8Array(16))
+  b[6] = (b[6]! & 0x0f) | 0x40
+  b[8] = (b[8]! & 0x3f) | 0x80
+  const h = Array.from(b, (x: number) => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
+}
+
 interface CameraUiState {
-  fotos: Blob[]
+  fotos: FotoCapturada[]
   isLoading: boolean
   errorMessage: string | null
   uploadSuccess: boolean
@@ -25,7 +47,8 @@ export const useCameraStore = defineStore('camera', {
   }),
   getters: {
     totalFotos: (state) => state.fotos.length,
-    limiteAlcanzado: (state) => state.fotos.length >= 10,
+    limiteAlcanzado: (state) => state.fotos.length >= MAX_FOTOS,
+    totalEnviadas: (state) => state.fotos.filter((f) => f.estado === 'enviada').length,
   },
   actions: {
     setPersona(id: number, codigo: string, nombre: string, aula: string) {
@@ -35,10 +58,21 @@ export const useCameraStore = defineStore('camera', {
       this.personaAula = aula
     },
     addFoto(blob: Blob) {
-      if (this.fotos.length < 10) this.fotos.push(blob)
+      if (this.fotos.length < MAX_FOTOS) {
+        this.fotos.push({ blob, clientId: nuevoClientId(), estado: 'pendiente' })
+      }
     },
     removeFoto(index: number) {
       this.fotos.splice(index, 1)
+    },
+    marcarFoto(clientId: string, estado: EstadoFoto) {
+      const foto = this.fotos.find((f) => f.clientId === clientId)
+      if (foto) foto.estado = estado
+    },
+    quitarFotosSinRostro(): number {
+      const antes = this.fotos.length
+      this.fotos = this.fotos.filter((f) => f.estado !== 'sin_rostro')
+      return antes - this.fotos.length
     },
     resetFotos() {
       this.fotos = []
