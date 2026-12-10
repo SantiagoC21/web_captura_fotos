@@ -46,7 +46,7 @@ import {
 } from '../utils/envioFotos'
 
 const MAX_FOTOS = 10
-const CONCURRENCIA = Math.max(1, Number(import.meta.env.VITE_ENVIO_CONCURRENCIA) || 3)
+const CONCURRENCIA = Math.max(1, Number(import.meta.env.VITE_ENVIO_CONCURRENCIA) || 10)
 
 const router = useRouter()
 const cameraStore = useCameraStore()
