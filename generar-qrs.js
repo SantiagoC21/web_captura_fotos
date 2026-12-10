@@ -2,8 +2,8 @@
 import QRCode from 'qrcode'
 import fs from 'fs'
 
-const BASE_URL = 'https://faceuni.up.railway.app'
-const AULAS = ['BIC01W'] // ← ajusta a tu lista real
+const BASE_URL = 'https://web-staging-bd26df00.up.railway.app'
+const AULAS = ['Prueba-2'] // ← ajusta a tu lista real
 
 const outDir = './qrs'
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir)

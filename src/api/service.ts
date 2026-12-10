@@ -26,9 +26,14 @@ export async function crearPersona(
   return data
 }
 
-export async function enviarFoto(personaId: number, imagen: Blob): Promise<CapturaResponse> {
+export async function enviarFoto(
+  personaId: number,
+  imagen: Blob,
+  clientId: string
+): Promise<CapturaResponse> {
   const formData = new FormData()
   formData.append('imagen', imagen, 'foto.jpg')
+  formData.append('client_id', clientId)
 
   const { data } = await apiClient.post<CapturaResponse>(
     `/capturas/${personaId}`,
